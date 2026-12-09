@@ -43,11 +43,11 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
-    "ty==0.0.107",
+    "ty==0.0.112",
 ]
 
 [build-system]
-requires = ["uv_build>=0.8.15,<=0.13.9"]
+requires = ["uv_build>=0.8.15,<=0.13.10"]
 build-backend = "uv_build"
 
 [tool.ruff]
