@@ -80,3 +80,5 @@ jobs:
           persist-credentials: false
       - name: Build, start and probe the image
         run: scripts/smoke-test.sh
+      - name: Known vulnerabilities in the image
+        run: scripts/scan-image.sh
