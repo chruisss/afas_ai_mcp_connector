@@ -147,6 +147,7 @@ uv run ruff format src tests    # format
 uv run ty check src             # types
 scripts/audit.sh                # known vulnerabilities in the locked dependencies
 scripts/smoke-test.sh           # builds the image and probes it
+scripts/scan-image.sh           # scans that image for known vulnerabilities
 ```
 
 CI runs the same checks on every pull request, on Python 3.11 to 3.14.

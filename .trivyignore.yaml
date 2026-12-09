@@ -1,0 +1,8 @@
+# Vulnerabilities in the server image that scripts/scan-image.sh accepts on purpose.
+# Add one only after deciding it does not affect this server, with the reason and an expiry date, so that the
+# decision is reviewed again: once it expires, the finding fails the scan again. Example:
+#
+#   - id: CVE-0000-00000
+#     statement: Only reachable through a feature this server does not use.
+#     expired_at: 2027-01-31
+vulnerabilities: []

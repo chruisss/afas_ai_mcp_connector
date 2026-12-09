@@ -50,6 +50,7 @@ uv run ty check src                # types
 uv run pytest                      # tests; fails below 100% coverage
 scripts/audit.sh                   # known vulnerabilities in the locked runtime dependencies
 scripts/smoke-test.sh              # builds the image, starts it, probes /healthz and /mcp
+scripts/scan-image.sh              # Trivy: fixable OS and Python vulnerabilities in that image
 ```
 
 CI runs the tests on Python 3.11 to 3.14 and repeats everything weekly, so a newly published
