@@ -2,7 +2,7 @@
 
 # Build stage: install the locked runtime dependencies and the package into a virtualenv.
 # The uv tag floats; what gets installed is fixed by `uv.lock` (versions and hashes).
-FROM ghcr.io/astral-sh/uv:python3.13-trixie-slim AS build
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS build
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -14,7 +14,7 @@ COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 
 # Runtime stage: Python, the virtualenv and nothing else.
-FROM python:3.13-slim-trixie
+FROM python:3.14-slim-trixie
 
 # Debian security fixes (OpenSSL, among others) reach the archive days before a new Python image is
 # published, so apply them here instead of waiting. Build with `--pull --no-cache` to pick up new ones.
