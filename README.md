@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/chruisss/afas_ai_mcp_connector/ci.yaml?branch=main&label=CI&style=for-the-badge)](https://github.com/chruisss/afas_ai_mcp_connector/actions/workflows/ci.yaml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=for-the-badge)](https://github.com/chruisss/afas_ai_mcp_connector/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for [AFAS Profit](https://www.afas.nl) that
 every user logs in to with their own AFAS account. You deploy it once for your organisation; assistants such as
@@ -150,7 +150,7 @@ scripts/smoke-test.sh           # builds the image and probes it
 scripts/scan-image.sh           # scans that image for known vulnerabilities
 ```
 
-CI runs the same checks on every pull request, on Python 3.11 to 3.14.
+CI runs the same checks on every pull request, on Python 3.11 to 3.15.
 
 The rules for changes, for people and AI agents alike, are in
 [AGENTS.md](https://github.com/chruisss/afas_ai_mcp_connector/blob/main/AGENTS.md); issues and pull requests are welcome.

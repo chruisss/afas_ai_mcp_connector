@@ -53,7 +53,7 @@ scripts/smoke-test.sh              # builds the image, starts it, probes /health
 scripts/scan-image.sh              # Trivy: fixable OS and Python vulnerabilities in that image
 ```
 
-CI runs the tests on Python 3.11 to 3.14 and repeats everything weekly, so a newly published
+CI runs the tests on Python 3.11 to 3.15 and repeats everything weekly, so a newly published
 vulnerability shows up without a code change. A check that changes goes into `ci.yaml` and this
 list together.
 
