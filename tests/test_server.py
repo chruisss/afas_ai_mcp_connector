@@ -4,6 +4,7 @@ The in-process client skips HTTP, and with it the login; ``logged_in`` makes eve
 user. The login itself is tested over HTTP in ``test_oauth.py``.
 """
 
+from collections.abc import AsyncGenerator
 from importlib.metadata import PackageNotFoundError
 from typing import Any
 
@@ -15,7 +16,7 @@ from mcp_types import CallToolResult, TextContent
 
 from afas_mcp_server import server as server_module
 from afas_mcp_server.client import AfasApiError, Authorization
-from afas_mcp_server.oauth import AfasLogins
+from afas_mcp_server.oauth import AfasLogins, AfasOAuthProvider
 from afas_mcp_server.server import build_server, describe_failure, instructions_for, matching, package_version
 from tests.conftest import JANS_HEADER, UPDATE_SCHEMA, as_jan, make_settings
 
@@ -108,6 +109,25 @@ def logged_in(monkeypatch: pytest.MonkeyPatch) -> None:
         return await as_jan()
 
     monkeypatch.setattr(AfasLogins, 'authorize_call', authorize_call)
+
+
+@pytest.fixture(autouse=True)
+async def closed_providers(monkeypatch: pytest.MonkeyPatch, anyio_backend: str) -> AsyncGenerator[None]:  # noqa: ARG001
+    """Close the OAuth provider of every server a test builds, so no token store or HTTP pool outlives the test.
+
+    ``anyio_backend`` is requested so the anyio plugin runs this fixture for synchronous tests too.
+    """
+    providers: list[AfasOAuthProvider] = []
+
+    def recorded(*args: Any, **kwargs: Any) -> AfasOAuthProvider:  # noqa: ANN401
+        provider = AfasOAuthProvider(*args, **kwargs)
+        providers.append(provider)
+        return provider
+
+    monkeypatch.setattr(server_module, 'AfasOAuthProvider', recorded)
+    yield
+    for provider in providers:
+        await provider.aclose()
 
 
 def server_for(afas: FakeAfasApi, **overrides: Any) -> MCPServer:  # noqa: ANN401

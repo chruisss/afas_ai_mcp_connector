@@ -163,6 +163,8 @@ docstring-quotes = "double"
 
 [tool.pytest.ini_options]
 addopts = ["--strict-markers", "--cov", "--cov-report=term-missing"]
+# An unclosed database, socket or file is a bug in the test or the code: fail on it instead of printing a warning.
+filterwarnings = ["error::ResourceWarning", "error::pytest.PytestUnraisableExceptionWarning"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 
