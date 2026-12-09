@@ -16,8 +16,13 @@ RUN uv sync --frozen --no-dev --no-editable
 # Runtime stage: Python, the virtualenv and nothing else.
 FROM python:3.13-slim-trixie
 
+# Debian security fixes (OpenSSL, among others) reach the archive days before a new Python image is
+# published, so apply them here instead of waiting. Build with `--pull --no-cache` to pick up new ones.
 # Not root, and with a fixed uid so the owner of the data volume is predictable.
-RUN useradd --uid 10001 --create-home afas && mkdir /data && chown 10001:10001 /data
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10001 --create-home afas && mkdir /data && chown 10001:10001 /data
 
 COPY --from=build /app/.venv /app/.venv
 

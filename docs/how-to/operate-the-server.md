@@ -65,6 +65,19 @@ the client secret, and apply the settings. Tokens from the test environment stop
 
 Pull the new revision and run `docker compose up -d --build`. Sessions are not kept in memory, so clients do not notice the restart.
 
+## Apply operating system security fixes
+
+The image installs Debian's security updates when it is built, so an image built weeks ago keeps the OpenSSL and
+other system packages of that day. When a container scanner reports fixes available upstream, rebuild without the
+layer cache and restart:
+
+```bash
+docker compose build --pull --no-cache
+docker compose up -d
+```
+
+Rebuild this way on a schedule as well, for example weekly, so fixes arrive without waiting for a scan.
+
 ## See also
 
 - [Configuration](../reference/configuration.md) for every variable and HTTP path.
