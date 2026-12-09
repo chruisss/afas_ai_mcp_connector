@@ -18,10 +18,12 @@ FROM python:3.14-slim-trixie
 
 # Debian security fixes (OpenSSL, among others) reach the archive days before a new Python image is
 # published, so apply them here instead of waiting. Build with `--pull --no-cache` to pick up new ones.
+# pip goes: the virtualenv is complete and nothing installs at runtime, and pip vendors old code of its own.
 # Not root, and with a fixed uid so the owner of the data volume is predictable.
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall --yes --root-user-action ignore pip \
     && useradd --uid 10001 --create-home afas && mkdir /data && chown 10001:10001 /data
 
 COPY --from=build /app/.venv /app/.venv
